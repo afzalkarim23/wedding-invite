@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invite</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family: 'Georgia', serif;
+    color:white;
+    text-align:center;
+    background: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486') no-repeat center/cover;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.5);
+    min-height:100vh;
+    padding:20px;
+}
+
+.container {
+    max-width:500px;
+    margin:auto;
+}
+
+h1 {
+    font-size:34px;
+    margin-top:40px;
+}
+
+.names {
+    font-size:30px;
+    margin:20px 0;
+    animation: fade 2s;
+}
+
+.timer {
+    font-size:22px;
+    margin:20px 0;
+}
+
+button {
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.accept {
+    background:#e63946;
+    color:white;
+}
+
+.lang {
+    position:fixed;
+    top:10px;
+    right:10px;
+}
+
+.lang button {
+    background:white;
+    color:black;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="lang">
+<button onclick="setLang('ru')">RU</button>
+<button onclick="setLang('uz')">UZ</button>
+</div>
+
+<div class="container">
+
+<h1 id="title">Приглашение</h1>
+
+<div class="names">
+Хаётулло & Мафтуна
+</div>
+
+<div id="date">26 апреля 2026, 17:00</div>
+
+<div class="timer" id="timer"></div>
+
+<button class="accept" onclick="alert(texts[currentLang].thanks)">
+✔ <span id="acceptText">Принять</span>
+</button>
+
+<p id="desc">
+Дорогие друзья! Приглашаем вас на нашу свадьбу.
+</p>
+
+<p id="place">
+📍 Ресторан "Koshona"
+</p>
+
+</div>
+
+</div>
+
+<!-- Музыка -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Таймер
+var weddingDate = new Date("April 26, 2026 17:00:00").getTime();
+
+setInterval(function() {
+    var now = new Date().getTime();
+    var d = weddingDate - now;
+
+    var days = Math.floor(d / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((d % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").innerHTML =
+    days + "д " + hours + "ч " + minutes + "м " + seconds + "с";
+}, 1000);
+
+// Языки
+var currentLang = 'ru';
+
+var texts = {
+    ru: {
+        title: "Приглашение",
+        accept: "Принять",
+        desc: "Дорогие друзья! Приглашаем вас на нашу свадьбу.",
+        place: '📍 Ресторан "Koshona"',
+        thanks: "Спасибо! Ждем вас ❤️"
+    },
+    uz: {
+        title: "Taklifnoma",
+        accept: "Qabul qilish",
+        desc: "Aziz do‘stlar! Sizni to‘yimizga taklif qilamiz.",
+        place: '📍 "Koshona" restorani',
+        thanks: "Rahmat! Sizni kutamiz ❤️"
+    }
+};
+
+function setLang(lang) {
+    currentLang = lang;
+    document.getElementById("title").innerText = texts[lang].title;
+    document.getElementById("acceptText").innerText = texts[lang].accept;
+    document.getElementById("desc").innerText = texts[lang].desc;
+    document.getElementById("place").innerText = texts[lang].place;
+}
+
+</script>
+
+</body>
+</html>
